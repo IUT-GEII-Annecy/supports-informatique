@@ -1,0 +1,49 @@
+\bloc{\section{Regrouper les données : types structurés}
+\subsection{Définir le type Remontee \pts{1 pt}}
+
+Deux tableaux \textbf{parallèles} \lstinline[language=C]|attente| et
+\lstinline[language=C]|skieurs| sont fragiles : rien ne garantit qu'ils restent de même taille
+ni qu'un tri de l'un soit reporté sur l'autre. On regroupe donc les informations d'une remontée
+dans un \textbf{type structuré} \lstinline[language=C]|Remontee|, puis le domaine dans un
+\textbf{tableau de structures} nommé \lstinline[language=C]|station|.
+
+\lstinputlisting[language=c]{sources/codes/e1-remontee-a-completer.c}
+
+\UPSTIquestion
+Compléter \textbf{directement dans les cadres pointillés} :
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item la \textbf{définition complète} du type \lstinline[language=C]|Remontee|, qui regroupe
+        le temps d'attente et le nombre de skieurs d'une remontée, de sorte que la saisie de la
+        boucle \lstinline[language=C]|for| soit acceptée par le compilateur ;
+    \item la déclaration du tableau \lstinline[language=C]|station|, qui contient les
+        \lstinline[language=C]|NB_REMONTEES| remontées du domaine.
+\end{itemize}}
+
+\bloc{\subsection{Accéder à un champ \pts{1 pt}}
+
+La remontée d'indice 5 tombe en panne : on évacue sa file d'attente, qui ne compte donc plus
+aucun skieur.
+
+\UPSTIquestion
+Quelle instruction met à jour le tableau \lstinline[language=C]|station| en conséquence ?
+\begin{reponses}
+    \mauvaise{\lstinline[language=C]|station.skieurs[5] = 0;|}
+    \mauvaise{\lstinline[language=C]|Remontee[5].skieurs = 0;|}
+    \bonne{\lstinline[language=C]|station[5].skieurs = 0;|}
+    \mauvaise{\lstinline[language=C]|station[5] = 0;|}
+\end{reponses}}
+
+\bloc{\subsection{Compter les remontées saturées \pts{1 pt}}
+
+On réécrit pour le tableau de structures la fonction qui compte les remontées saturées. Elle est
+appelée par \lstinline[language=C]|nb_saturees_station(station, NB_REMONTEES, SEUIL_ATTENTE)|.
+
+\begin{center}
+    \begin{minipage}{.75\textwidth}
+        \lstinputlisting[language=c]{sources/codes/e3-nb-saturees-a-completer.c}
+    \end{minipage}
+\end{center}
+
+\UPSTIquestion
+Compléter \textbf{directement dans les deux cadres pointillés} la fonction
+\lstinline[language=C]|nb_saturees_station|.}

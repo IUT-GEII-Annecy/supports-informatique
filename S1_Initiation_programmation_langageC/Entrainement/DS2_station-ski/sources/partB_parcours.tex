@@ -1,0 +1,73 @@
+\bloc{\section{Parcourir les remontées}
+\subsection{Écrire la fonction moyenne \pts{1,5 pt}}
+
+On veut une fonction qui retourne le nombre \textbf{moyen} de skieurs par file. Elle reçoit le
+tableau des files et son nombre de cases \lstinline[language=C]|n|. Avec les données de la
+question A2, elle doit retourner \texttt{42.33\ldots} (et non \texttt{42}).
+
+\UPSTIquestion
+Écrire la fonction \lstinline[language=c]|float moyenne(int t[], int n)| (en-tête et corps).
+
+\zoneReponse{5.5}
+}
+\begin{UPSTIcorrectionP}{moyenne}
+    \lstinputlisting[language=c]{sources/corrections/b1-moyenne.c}
+\end{UPSTIcorrectionP}
+
+\bloc{\subsection{Tracer une boucle while \pts{1 pt}}
+
+Le stagiaire compte les skieurs des premières remontées, jusqu'à la première remontée saturée :
+
+\lstinputlisting[language=c]{sources/codes/b2-trace.c}
+
+\UPSTIquestion
+Compléter le tableau avec les valeurs de \lstinline[language=C]|i| et de
+\lstinline[language=C]|total| \textbf{à la fin de chaque tour} de boucle. Laisser vides les
+cases des tours qui ne sont pas exécutés. Donner ensuite l'affichage final.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|*{8}{p{0.9cm}|}}
+    \hline
+    Tour & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 \\ \hline
+    \lstinline[language=C]|i| & \siCorrige{\textcolor{red}{1}}{} & \siCorrige{\textcolor{red}{2}}{} & \siCorrige{\textcolor{red}{3}}{} & \siCorrige{\textcolor{red}{4}}{} & \siCorrige{\textcolor{red}{5}}{} & & & \\ \hline
+    \lstinline[language=C]|total| & \siCorrige{\textcolor{red}{35}}{} & \siCorrige{\textcolor{red}{83}}{} & \siCorrige{\textcolor{red}{103}}{} & \siCorrige{\textcolor{red}{118}}{} & \siCorrige{\textcolor{red}{159}}{} & & & \\ \hline
+\end{tabular}
+\end{center}
+
+Affichage final : \trou[5 remontees, 159 skieurs]{7cm}}
+
+\bloc{\subsection{Compter les remontées en panne \pts{1,5 pt}}
+
+Un orage a perturbé les capteurs. Le stagiaire veut compter les remontées \textbf{en panne}
+(voir le cahier des charges).
+
+\lstinputlisting[language=c]{sources/codes/b3-pannes-a-completer.c}
+
+\UPSTIquestion
+Compléter les quatre éléments manquants \textbf{directement dans les cadres pointillés}, puis
+indiquer le nombre affiché : \trou[3]{1.4cm}}
+
+\bloc{\subsection{La remontée la plus rapide \pts{1 pt}}
+
+Le stagiaire cherche la remontée dont l'attente est la plus courte. Le programme compile, mais
+son affichage est faux.
+
+\lstinputlisting[language=c]{sources/codes/b4-plus-rapide-a-corriger.c}
+
+\UPSTIquestion
+Donner l'affichage obtenu, puis recopier la \textbf{ligne erronée corrigée}, et enfin donner
+l'affichage obtenu après correction.
+
+\zoneReponse{3}
+}
+\begin{UPSTIcorrectionP}{plus rapide}
+    Affichage obtenu : \texttt{Remontee la plus rapide : 0 (0.0 min)}. Aucune attente n'est
+    inférieure à \texttt{0}, donc \lstinline[language=C]|min| et
+    \lstinline[language=C]|indice_min| ne changent jamais.
+
+    Correction : \lstinline[language=C]|float min = attente[0];| (le minimum part de la première
+    case, la boucle commence d'ailleurs à \texttt{1}).
+
+    Après correction : \texttt{Remontee la plus rapide : 7 (2.0 min)}.
+\end{UPSTIcorrectionP}

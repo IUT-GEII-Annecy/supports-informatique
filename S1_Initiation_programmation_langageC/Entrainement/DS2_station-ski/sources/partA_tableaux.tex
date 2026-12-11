@@ -1,0 +1,68 @@
+\bloc{\section{Décrire le domaine skiable}
+\subsection{Déclarer des tableaux \pts{0,5 pt}}
+
+Les temps d'attente sont mesurés \textbf{au dixième de minute} près ; un nombre de skieurs est
+toujours entier.
+
+\UPSTIquestion
+Parmi les déclarations suivantes, placées dans \lstinline[language=C]|main|, cocher
+\textbf{toutes} celles qui sont acceptées par le compilateur \textbf{et} dont le type est
+adapté à la donnée stockée.
+\begin{reponses}
+    \bonne{\lstinline[language=C]|float attente[NB_REMONTEES];|}
+    \mauvaise{\lstinline[language=C]|int attente[NB_REMONTEES];|}
+    \mauvaise{\lstinline[language=C]|float attente(NB_REMONTEES);|}
+    \bonne{\lstinline[language=C]|int skieurs[NB_REMONTEES];|}
+    \mauvaise{\lstinline[language=C]|int skieurs[NB_REMONTEES] = 0;|}
+\end{reponses}}
+
+\bloc{\subsection{Lire un tableau \pts{1 pt}}
+
+Le stagiaire initialise les deux tableaux avec les mesures de 10~h et affiche quelques cases :
+
+\lstinputlisting[language=c]{sources/codes/a2-lecture.c}
+
+\UPSTIquestion
+Compléter l'affichage obtenu.
+
+\begin{center}
+\begin{tabular}{lllll}
+    Ligne 1 : \trou[4.5]{1.3cm} & Ligne 2 : \trou[15]{1.3cm} & Ligne 3 : \trou[8.5]{1.3cm} &
+    Ligne 4 : \trou[31]{1.3cm} & Ligne 5 : \trou[20.5]{1.3cm}
+\end{tabular}
+\end{center}}
+
+\bloc{\subsection{Indices calculés \pts{1 pt}}
+
+\UPSTIquestion
+Pour chaque expression, indiquer l'\textbf{indice} de la case lue.
+
+\begin{center}
+\begin{tabular}{ll}
+    \lstinline[language=C]|skieurs[NB_REMONTEES - 1 - i]| avec \lstinline[language=C]|i| valant 3 :
+        & indice \trou[8]{1.4cm}\\[2pt]
+    \lstinline[language=C]|attente[i / 2]| avec \lstinline[language=C]|i| (de type \lstinline[language=C]|int|) valant 7 :
+        & indice \trou[3]{1.4cm}\\[2pt]
+    \texttt{skieurs[i \% 5]} avec \lstinline[language=C]|i| valant 7 :
+        & indice \trou[2]{1.4cm}
+\end{tabular}
+\end{center}}
+
+\bloc{\subsection{Sortir du tableau \pts{0,5 pt}}
+
+Le stagiaire affiche toutes les files d'attente avec la boucle suivante :
+
+\begin{center}
+    \begin{minipage}{.5\textwidth}
+        \lstinputlisting[language=c]{sources/codes/a4-debordement.c}
+    \end{minipage}
+\end{center}
+
+\UPSTIquestion
+Que se passe-t-il ?
+\begin{reponses}
+    \mauvaise{Le compilateur refuse le programme.}
+    \mauvaise{Le programme affiche les 12 valeurs du tableau, puis s'arrête normalement.}
+    \bonne{Le programme affiche 13 valeurs : la dernière est lue hors du tableau, sa valeur est imprévisible.}
+    \mauvaise{Le programme affiche les valeurs en boucle sans jamais s'arrêter.}
+\end{reponses}}

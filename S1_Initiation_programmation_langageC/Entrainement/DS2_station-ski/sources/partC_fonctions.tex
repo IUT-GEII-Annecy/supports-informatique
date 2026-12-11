@@ -1,0 +1,97 @@
+\bloc{\section{Fonctions et tableaux}
+
+Le logiciel est découpé en fonctions. Les fonctions dont l'énoncé donne \textbf{seulement le
+prototype} existent et sont déjà implémentées :
+
+\begin{center}
+    \begin{minipage}{.75\textwidth}
+        \lstinputlisting[language=c]{sources/codes/c0-prototypes.c}
+    \end{minipage}
+\end{center}
+
+\lstinline[language=C]|nb_saturees| retourne le nombre de cases de \lstinline[language=C]|t|
+(parmi les \lstinline[language=C]|n| premières) strictement supérieures à
+\lstinline[language=C]|seuil|.
+
+\subsection{Appeler une fonction avec un tableau \pts{1,5 pt}}
+
+Dans \lstinline[language=C]|main|, \lstinline[language=C]|attente| est le tableau de la question
+A2 et \lstinline[language=C]|r| est une variable de type \lstinline[language=C]|int|.
+
+\noindent\begin{minipage}[t]{.62\textwidth}
+    \lstinputlisting[language=c, numbers=left, numberstyle=\tiny, firstnumber=1]{sources/codes/c1-appels.c}
+\end{minipage}\hfill
+\begin{minipage}[t]{.34\textwidth}
+    \UPSTIquestion
+    Cocher toutes les lignes qui compilent.
+    \begin{reponses}
+        \bonne{ligne 1}
+        \mauvaise{ligne 2}
+        \mauvaise{ligne 3}
+        \bonne{ligne 4}
+        \bonne{ligne 5}
+    \end{reponses}
+\end{minipage}
+
+\UPSTIquestion
+Quelle valeur la ligne 5 range-t-elle dans \lstinline[language=C]|r| ?
+\begin{reponses}
+    \mauvaise{0}
+    \bonne{1}
+    \mauvaise{3}
+    \mauvaise{6}
+\end{reponses}}
+
+\bloc{\subsection{Rechercher la dernière remontée saturée \pts{1,5 pt}}
+
+La fonction \lstinline[language=C]|derniere_saturee| retourne l'indice de la
+\textbf{dernière} case de \lstinline[language=C]|t| strictement supérieure à
+\lstinline[language=C]|seuil|, ou \lstinline[language=C]|-1| si aucune case ne l'est.
+
+\begin{center}
+    \begin{minipage}{.7\textwidth}
+        \lstinputlisting[language=c]{sources/codes/c2-derniere-a-completer.c}
+    \end{minipage}
+\end{center}
+
+\UPSTIquestion
+Compléter la fonction \textbf{directement dans les cadres pointillés}.
+
+\UPSTIquestion
+Que retourne \lstinline[language=C]|derniere_saturee(attente, NB_REMONTEES, SEUIL_ATTENTE)| avec
+le tableau \lstinline[language=C]|attente| de la question A2 ?
+\begin{reponses}
+    \mauvaise{5}
+    \bonne{8}
+    \mauvaise{9}
+    \mauvaise{3}
+\end{reponses}}
+
+\bloc{\subsection{Écrire une fonction de correction \pts{2 pt}}
+
+On veut la fonction \lstinline[language=C]|int plafonner(int t[], int n, int max)| qui remplace
+par \lstinline[language=C]|max| toute case de \lstinline[language=C]|t| \textbf{strictement}
+supérieure à \lstinline[language=C]|max|, et qui \textbf{retourne le nombre de cases
+modifiées}.
+
+\UPSTIquestion
+Écrire la définition complète (en-tête et corps) de cette fonction.
+
+\zoneReponse{6}
+}
+\begin{UPSTIcorrectionP}{plafonner}
+    \lstinputlisting[language=c]{sources/corrections/c3-plafonner.c}
+\end{UPSTIcorrectionP}
+
+\bloc{On utilise la fonction \lstinline[language=C]|plafonner| (correctement écrite) :
+
+\lstinputlisting[language=c]{sources/codes/c3-plafonner-main.c}
+
+\UPSTIquestion
+Qu'affiche ce programme ?
+\begin{reponses}
+    \mauvaise{\texttt{3 corrections, file 5 : 72, file 9 : 90}}
+    \mauvaise{\texttt{4 corrections, file 5 : 60, file 9 : 60}}
+    \bonne{\texttt{3 corrections, file 5 : 60, file 9 : 60}}
+    \mauvaise{\texttt{0 corrections, file 5 : 72, file 9 : 90}}
+\end{reponses}}

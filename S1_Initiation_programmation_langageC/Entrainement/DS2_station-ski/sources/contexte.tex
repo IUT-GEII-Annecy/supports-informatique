@@ -1,0 +1,39 @@
+\section*{Contexte : la station de ski}
+
+La station de ski de la vallée confie à votre bureau d'études le \textbf{logiciel de suivi des
+remontées mécaniques}, qui affiche en temps réel l'état du domaine skiable. Le cahier des
+charges est le suivant.
+
+\medskip
+\noindent\textbf{Les remontées.} Le domaine compte \textbf{12 remontées mécaniques}, numérotées
+de 0 à 11. Pour chaque remontée \texttt{i}, le logiciel mémorise le temps d'attente
+\texttt{attente[i]} mesuré au pied de la remontée (en minutes, au dixième près) et le nombre de
+skieurs \texttt{skieurs[i]} présents dans la file d'attente.
+
+\medskip
+\noindent\textbf{Remontée saturée.} Une remontée est \textbf{saturée} si son temps d'attente
+est \textbf{strictement supérieur à 15 minutes}.
+
+\medskip
+\noindent\textbf{Capteurs.} Une file ne peut pas contenir plus de \textbf{60 skieurs} : un
+comptage supérieur est une erreur du capteur, et la valeur est alors ramenée à 60 (on dit que
+l'on \textbf{plafonne} la file). Une remontée est \textbf{en panne} si son capteur renvoie un
+temps d'attente négatif ou un nombre de skieurs négatif.
+
+\medskip
+\noindent\textbf{Reprise du code existant.} Le Père Noël a prêté à la station, pour la saison,
+un lutin stagiaire qui a écrit une première version du logiciel. Vous êtes chargé de la
+\textbf{reprendre et de la fiabiliser} : les extraits de code du sujet peuvent contenir des
+erreurs. \textbf{Ne supposez jamais qu'un extrait est correct} : déterminez ce que le programme
+fait \emph{réellement}. Les cadres pointillés \trou{1.6cm} placés dans les programmes sont à
+compléter directement sur le sujet.
+
+\medskip
+\noindent\textbf{En-tête commun.} Sauf indication contraire, chaque extrait de code du sujet est
+placé dans la fonction \lstinline[language=C]|main| d'un programme qui commence par :
+
+\begin{center}
+    \begin{minipage}{.75\textwidth}
+        \lstinputlisting[language=c]{sources/codes/entete-commun.c}
+    \end{minipage}
+\end{center}

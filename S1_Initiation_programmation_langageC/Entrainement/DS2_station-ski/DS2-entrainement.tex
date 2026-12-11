@@ -1,0 +1,100 @@
+\documentclass[noCustomPackages, td]{UPSTI_Document}
+
+\UPSTIloadProfile{BUT_GEII}
+
+\input{../preamble.tex}
+\input{../../preamble_module.tex}
+\renewcommand{\UPSTIsousTitreEnTete}{Entraînement DS2~: tableaux, fonctions et types structurés}
+
+% Version élève par défaut. Corrigé : compiler avec \def\ChoixDeVersion{P}
+% (c'est ce que fait la CI quand un marqueur .corrige est présent).
+\documentVersion{E}
+\newcommand{\UPSTInumeroVersion}{1}
+\newcommand{\UPSTImessage}{Entraînement DS2 -- Station de ski}
+\newcommand{\UPSTItitre}{Tableaux, fonctions et types structurés}
+
+%----------------------------------------------------------------------
+% \siCorrige{version corrigé}{version élève}
+%----------------------------------------------------------------------
+\newcommand{\siCorrige}[2]{\ifnumequal{1}{\UPSTIidVersionDocumentDef}{#1}{#2}}
+
+%----------------------------------------------------------------------
+% \trou[réponse]{largeur} : cadre pointillé (dans un listing via
+% escapeinside={(*}{*)}) ; la réponse n'apparaît que dans le corrigé.
+% \trouBloc[réponse]{largeur}{hauteur} : idem sur plusieurs lignes
+% (lignes de la réponse séparées par \\).
+% Dans la réponse : échapper _ % { } (\_ \% \{ \}), entourer d'accolades
+% une réponse qui contient des crochets.
+%----------------------------------------------------------------------
+\newcommand{\trou}[2][]{%
+    \tikz[baseline=(trou.base)]{%
+        \node[draw=gray!70, dashed, rounded corners=2pt, inner sep=2pt,
+              minimum width=#2, minimum height=2.4em, fill=white,
+              anchor=base] (trou) {\strut\siCorrige{\textcolor{red}{\ttfamily #1}}{}};%
+    }%
+}
+\newcommand{\trouBloc}[3][]{%
+    \tikz[baseline=(trou.base)]{%
+        \node[draw=gray!70, dashed, rounded corners=2pt, inner sep=4pt,
+              minimum width=#2, minimum height=#3, fill=white, align=left,
+              text=red, font=\ttfamily, anchor=base] (trou) {\siCorrige{#1}{\strut}};%
+    }%
+}
+
+%----------------------------------------------------------------------
+% QCM sans AMC : cases à cocher, cochées en rouge dans le corrigé
+%----------------------------------------------------------------------
+\newenvironment{reponses}{\begin{itemize}\setlength{\itemsep}{1pt}}{\end{itemize}}
+\newcommand{\bonne}[1]{\item[\siCorrige{\textcolor{red}{$\boxtimes$}}{$\square$}] #1}
+\newcommand{\mauvaise}[1]{\item[$\square$] #1}
+
+% Zone de réponse quadrillée (élève uniquement) : \zoneReponse{hauteur en cm}
+\newcommand{\zoneReponse}[1]{\siCorrige{}{\par\noindent\begin{tikzpicture}
+    \draw[gray!50] (0,0) grid[step=.5cm] (\linewidth-1pt,#1);
+\end{tikzpicture}\par}}
+
+% Barème dans le titre d'une sous-partie
+\newcommand{\pts}[1]{\hfill\textit{\small #1}}
+
+%----------------------------------------------------------------------
+% Numérotation : « Partie A — … », « A1 — … »
+%----------------------------------------------------------------------
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\thesubsection}{\thesection\arabic{subsection}}
+\makeatletter
+\def\DS@fmt@section{Partie~\thesection~--- }
+\def\DS@fmt@subsection{\thesubsection~--- }
+\renewcommand{\@seccntformat}[1]{%
+    \ifcsname DS@fmt@#1\endcsname\csname DS@fmt@#1\endcsname
+    \else\csname the#1\endcsname\quad\fi}
+\makeatother
+
+%----------------------------------------------------------------------
+% \bloc{...} : groupe insécable (change de page seulement s'il ne tient pas)
+%----------------------------------------------------------------------
+\newsavebox{\blocbox}
+\newcommand{\bloc}[1]{%
+    \par
+    \setbox\blocbox=\vbox{\hsize=\linewidth \linewidth=\hsize \columnwidth=\hsize #1\par}%
+    \needspace{\dimexpr\ht\blocbox+\dp\blocbox\relax}%
+    \unvbox\blocbox
+    \par
+}
+
+\lstset{escapeinside={(*}{*)}}
+
+\begin{document}
+
+\begin{center}
+    \textit{Aucun document autorisé, sans calculatrice, durée : 55 min}\\
+    \textit{Chaque partie porte sur ses propres données et extraits de code, indépendamment des autres parties.}
+\end{center}
+
+\input{sources/contexte.tex}
+\input{sources/partA_tableaux.tex}
+\input{sources/partB_parcours.tex}
+\input{sources/partC_fonctions.tex}
+\input{sources/partD_integration.tex}
+\input{sources/partE_structures.tex}
+
+\end{document}

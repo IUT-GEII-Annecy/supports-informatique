@@ -1,0 +1,54 @@
+\bloc{\section{Intégrer : le bilan du domaine}
+\subsection{Attente d'un skieur \pts{1 pt}}
+
+Le logiciel mesure en secondes l'attente totale d'un skieur sur la journée :
+
+\begin{center}
+    \begin{minipage}{.7\textwidth}
+        \lstinputlisting[language=c]{sources/codes/d1-duree.c}
+    \end{minipage}
+\end{center}
+
+\UPSTIquestion
+Qu'affiche ce programme ?
+\begin{reponses}
+    \mauvaise{\texttt{12 min 57 s}}
+    \bonne{\texttt{12 min 34 s}}
+    \mauvaise{\texttt{13 min 34 s}}
+    \mauvaise{\texttt{754 min 0 s}}
+\end{reponses}}
+
+\subsection{Le programme principal \pts{3 pt}}
+
+On écrit le programme complet du bilan. Il utilise les fonctions de la partie C, dont on
+rappelle le rôle :
+\begin{itemize}\setlength{\itemsep}{0pt}
+    \item \lstinline[language=C]|moyenne| retourne le nombre moyen de skieurs par file ;
+    \item \lstinline[language=C]|derniere_saturee| retourne l'indice de la dernière remontée
+        saturée, ou \lstinline[language=C]|-1| ;
+    \item \lstinline[language=C]|plafonner| plafonne les files et retourne le nombre de files
+        corrigées.
+\end{itemize}
+
+Le programme doit :
+\begin{enumerate}\setlength{\itemsep}{0pt}
+    \item saisir au clavier les 12 temps d'attente ;
+    \item plafonner les files, selon le cahier des charges ;
+    \item rechercher la dernière remontée saturée ;
+    \item afficher le nombre de files corrigées et la moyenne de skieurs par file
+        \textbf{au dixième près} ;
+    \item afficher \texttt{Aucune remontee saturee} s'il n'y en a pas, sinon l'indice de la
+        dernière remontée saturée.
+\end{enumerate}
+
+\bloc{\lstinputlisting[language=c]{sources/codes/d2-bilan-a-completer.c}
+
+\UPSTIquestion
+Compléter le programme \textbf{directement dans les cadres pointillés}.}
+
+\bloc{\UPSTIquestion
+L'utilisateur saisit les temps d'attente de la question A2. Qu'affiche le programme ?
+
+\begin{center}
+    \trouBloc[{3 files corrigees\\Moyenne : 38.5 skieurs par file\\Derniere remontee saturee : 8}]{10cm}{5em}
+\end{center}}
